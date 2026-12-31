@@ -1,0 +1,17 @@
+# Alur ini sengaja kosong. Tugasnya cuma memicu komunitas.yml, yang memberi label
+# dan sapaan tanpa menyentuh kode dari PR.
+name: PR masuk
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  catat:
+    name: Mulai label dan sapaan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Label dan sapaan menyusul lewat komunitas.yml."

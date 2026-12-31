@@ -1,5 +1,4 @@
-# Pembaruan rutin digabung jadi satu PR per minggu. Lompatan versi besar dipisah
-# karena lebih sering merusak kode.
+# Pembaruan digabung supaya nggak ramai: satu PR per minggu untuk pustaka Python.
 version: 2
 updates:
   - package-ecosystem: pip
@@ -10,11 +9,12 @@ updates:
       time: "08:00"
       timezone: Asia/Jakarta
     labels: [dependensi]
+    # Batas bawah versi cuma naik kalau memang perlu, supaya Python 3.10 tetap didukung.
+    versioning-strategy: increase-if-necessary
     groups:
-      python-rutin:
-        update-types: [minor, patch]
-      python-besar:
-        update-types: [major]
+      python:
+        applies-to: version-updates
+        patterns: ["*"]
       python-keamanan:
         applies-to: security-updates
         patterns: ["*"]
