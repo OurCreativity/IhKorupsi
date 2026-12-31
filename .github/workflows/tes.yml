@@ -1,0 +1,48 @@
+name: Tes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tes:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Pasang kebutuhan dan alat tes
+        run: python -m pip install -r requirements.txt pytest flake8
+      - name: Cek salah ketik dan nama yang nggak dikenal
+        run: flake8 . --select=E9,F63,F7,F82 --show-source
+      - name: Jalankan tes
+        run: python -m pytest -v
+
+  # Satu nama tetap untuk aturan branch, walaupun daftar versi Python berubah.
+  lulus:
+    name: Semua tes lulus
+    if: always()
+    needs: tes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.tes.result }}" = "success"

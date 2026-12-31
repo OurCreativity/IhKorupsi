@@ -1,0 +1,13 @@
+# Label PR berdasarkan file yang diubah.
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md"]
+otomatisasi:
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**", ".github/dependabot.yml", ".github/labeler.yml"]
+tes:
+  - changed-files:
+      - any-glob-to-any-file: ["tests/**"]
+dependensi:
+  - changed-files:
+      - any-glob-to-any-file: ["requirements.txt"]
